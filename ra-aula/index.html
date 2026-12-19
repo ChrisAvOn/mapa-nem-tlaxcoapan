@@ -1,1 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa Interactivo NEM - Preescolar Josefina Rabling</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 20px 16px 32px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+    header p {
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      border-left: 6px solid #ccc;
+    }
+    .card:active {
+      transform: scale(0.98);
+      background: #f8fafc;
+    }
+    .num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+    .info span {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mapa Interactivo NEM (Boceto)</h1>
+    <p>Preescolar Josefina Rabling · Tlaxcoapan, Hidalgo</p>
+  </header>
 
+  <nav class="menu">
+    <a class="card" href="punto1.html" style="border-left-color: #2b7a78;">
+      <div class="num" style="background: #2b7a78;">1</div>
+      <div class="info">
+        <strong>Comunidad como núcleo integrador</strong>
+        <span>Puerta de entrada / Acceso al salón</span>
+      </div>
+    </a>
+
+    <a class="card" href="punto2.html" style="border-left-color: #3b82f6;">
+      <div class="num" style="background: #3b82f6;">2</div>
+      <div class="info">
+        <strong>Campos formativos</strong>
+        <span>Rincón de la calma / Asamblea</span>
+      </div>
+    </a>
+
+    <a class="card" href="punto3.html" style="border-left-color: #f59e0b;">
+      <div class="num" style="background: #f59e0b;">3</div>
+      <div class="info">
+        <strong>Ejes articuladores</strong>
+        <span>Mesas de trabajo en equipo</span>
+      </div>
+    </a>
+
+    <a class="card" href="punto4.html" style="border-left-color: #10b981;">
+      <div class="num" style="background: #10b981;">4</div>
+      <div class="info">
+        <strong>Perfil de egreso</strong>
+        <span>Área de juegos / Materiales</span>
+      </div>
+    </a>
+
+    <a class="card" href="punto5.html" style="border-left-color: #8b5cf6;">
+      <div class="num" style="background: #8b5cf6;">5</div>
+      <div class="info">
+        <strong>Autonomía profesional</strong>
+        <span>Escritorio docente</span>
+      </div>
+    </a>
+
+    <a class="card" href="punto6.html" style="border-left-color: #ef4444;">
+      <div class="num" style="background: #ef4444;">6</div>
+      <div class="info">
+        <strong>Programa analítico</strong>
+        <span>Pizarrón / Periódico mural</span>
+      </div>
+    </a>
+
+    <a class="card" href="punto7.html" style="border-left-color: #ec4899;">
+      <div class="num" style="background: #ec4899;">7</div>
+      <div class="info">
+        <strong>Participación comunitaria</strong>
+        <span>Área de entrega / Portón hacia familias</span>
+      </div>
+    </a>
+  </nav>
+
+  <footer>
+    Problemática: Problemas de conducta en el aula
+  </footer>
+</body>
+</html>
