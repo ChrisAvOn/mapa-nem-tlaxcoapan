@@ -178,6 +178,234 @@ const puntos = {
       });
     }
 
+    function addPlane(parent, position, width, height, color, rotation, opacity = 1) {
+      const attributes = {
+        position,
+        width: String(width),
+        height: String(height),
+        material: `shader: flat; color: ${color}; side: double; transparent: ${opacity < 1}; opacity: ${opacity}`
+      };
+      if (rotation) attributes.rotation = rotation;
+      return agregarEntidad(parent, "a-plane", attributes);
+    }
+
+    function readVectorAttribute(element, name) {
+      const attribute = element.getAttributeNode(name);
+      if (!attribute) return { x: 0, y: 0, z: 0 };
+      const values = attribute.value.trim().split(/\s+/).map(Number);
+      return { x: values[0] || 0, y: values[1] || 0, z: values[2] || 0 };
+    }
+
+    function addCanvasText(parent, value, width, height, position, rotation, color) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(512, Math.ceil(width * 512));
+      canvas.height = Math.max(128, Math.ceil(height * 512));
+      const context = canvas.getContext("2d");
+      const maxHeightFont = canvas.height * 0.68;
+      const maxWidthFont = canvas.width * 0.9 / (Array.from(value).length * 0.62);
+      const fontSize = Math.max(28, Math.min(maxHeightFont, maxWidthFont));
+
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = color;
+      context.font = `700 ${fontSize}px Arial, sans-serif`;
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillText(value, canvas.width / 2, canvas.height / 2, canvas.width * 0.92);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.minFilter = THREE.LinearFilter;
+      const material = new THREE.MeshBasicMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
+      mesh.position.set(position.x, position.y, position.z);
+      mesh.rotation.set(
+        THREE.MathUtils.degToRad(rotation.x),
+        THREE.MathUtils.degToRad(rotation.y),
+        THREE.MathUtils.degToRad(rotation.z)
+      );
+      mesh.renderOrder = 20;
+      parent.object3D.add(mesh);
+      return mesh;
+    }
+
+    AFRAME.registerComponent("nearby-label-visibility", {
+      schema: { distance: { type: "number", default: 3.5 } },
+      init: function () {
+        this.rig = document.getElementById("rig");
+        this.labelGroup = this.el.querySelector(".point-label");
+        this.rigPosition = new THREE.Vector3();
+        this.markerPosition = new THREE.Vector3();
+        this.labelPosition = new THREE.Vector3();
+        this.markerQuaternion = new THREE.Quaternion();
+        this.markerForward = new THREE.Vector3();
+        this.toRig = new THREE.Vector3();
+        this.fadeMaterials = [];
+        this.opacity = 0;
+        this.targetOpacity = 0;
+        this.transitionStart = 0;
+        this.transitionElapsed = 0;
+        this.isNear = false;
+        this.collectFadeMaterials();
+      },
+      collectFadeMaterials: function () {
+        if (!this.labelGroup || !this.labelGroup.object3D) return;
+        this.labelGroup.object3D.traverse(object => {
+          if (!object.isMesh || !object.material) return;
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach(material => {
+            this.fadeMaterials.push({ material, opacity: material.opacity });
+            material.transparent = true;
+            material.depthWrite = false;
+            material.needsUpdate = true;
+          });
+        });
+      },
+      setLabelOpacity: function (opacity) {
+        this.fadeMaterials.forEach(entry => {
+          entry.material.opacity = entry.opacity * opacity;
+        });
+        this.labelGroup.object3D.scale.setScalar(0.94 + 0.06 * opacity);
+      },
+      tick: function (time, delta) {
+        if (!this.rig || !this.rig.object3D || !this.labelGroup || !this.labelGroup.object3D) return;
+        if (!this.fadeMaterials.length) this.collectFadeMaterials();
+
+        this.rig.object3D.getWorldPosition(this.rigPosition);
+        this.el.object3D.getWorldPosition(this.markerPosition);
+        const distance = this.isNear ? this.data.distance + 0.3 : this.data.distance;
+        const deltaX = this.rigPosition.x - this.markerPosition.x;
+        const deltaZ = this.rigPosition.z - this.markerPosition.z;
+        const isNear = deltaX * deltaX + deltaZ * deltaZ <= distance * distance;
+
+        if (isNear !== this.isNear) {
+          this.isNear = isNear;
+          this.transitionStart = this.opacity;
+          this.targetOpacity = isNear ? 1 : 0;
+          this.transitionElapsed = 0;
+          if (isNear) this.labelGroup.object3D.visible = true;
+        }
+
+        if (this.opacity !== this.targetOpacity) {
+          this.transitionElapsed += Math.min(delta || 16, 50);
+          const progress = Math.min(this.transitionElapsed / 360, 1);
+          const easedProgress = progress * progress * (3 - 2 * progress);
+          this.opacity = this.transitionStart + (this.targetOpacity - this.transitionStart) * easedProgress;
+          this.setLabelOpacity(this.opacity);
+          if (progress === 1 && this.targetOpacity === 0) this.labelGroup.object3D.visible = false;
+        }
+
+        if (this.labelGroup.object3D.visible) {
+          this.labelGroup.object3D.getWorldPosition(this.labelPosition);
+          this.el.object3D.getWorldQuaternion(this.markerQuaternion);
+          this.markerForward.set(0, 0, 1).applyQuaternion(this.markerQuaternion);
+          this.toRig.set(
+            this.rigPosition.x - this.labelPosition.x,
+            0,
+            this.rigPosition.z - this.labelPosition.z
+          ).normalize();
+          const worldYaw = Math.atan2(this.toRig.x, this.toRig.z);
+          const markerYaw = Math.atan2(this.markerForward.x, this.markerForward.z);
+          this.labelGroup.object3D.rotation.y = worldYaw - markerYaw;
+        }
+      }
+    });
+
+    document.querySelectorAll("a-text.wall-sign").forEach(text => {
+      const position = readVectorAttribute(text, "position");
+      const rotation = text.hasAttribute("rotation")
+        ? readVectorAttribute(text, "rotation")
+        : { x: 0, y: 0, z: 0 };
+      const width = Number(text.getAttribute("data-plaque-width"));
+      const height = Number(text.getAttribute("data-plaque-height"));
+      const normalX = Math.sin(THREE.MathUtils.degToRad(rotation.y));
+      const normalZ = Math.cos(THREE.MathUtils.degToRad(rotation.y));
+      const backPosition = (
+        distance,
+        yOffset = 0
+      ) => `${(position.x - normalX * distance).toFixed(3)} ${position.y + yOffset} ${(position.z - normalZ * distance).toFixed(3)}`;
+      const rotationText = `${rotation.x} ${rotation.y} ${rotation.z}`;
+      const face = text.getAttribute("data-plaque-face");
+      const accent = text.getAttribute("data-plaque-accent");
+
+      addPlane(scene, backPosition(0.035), width, height, face, rotationText, 0.92);
+      addPlane(scene, backPosition(0.012, height / 2 - 0.025), width - 0.08, 0.018, accent, rotationText);
+      addCanvasText(
+        scene,
+        text.getAttribute("value"),
+        width - 0.12,
+        height - 0.04,
+        { x: position.x + normalX * 0.015, y: position.y, z: position.z + normalZ * 0.015 },
+        rotation,
+        text.getAttribute("data-plaque-text")
+      );
+      text.setAttribute("visible", false);
+    });
+
+    document.querySelectorAll("a-text.wall-caption").forEach(caption => {
+      const position = readVectorAttribute(caption, "position");
+      const rotation = caption.hasAttribute("rotation")
+        ? readVectorAttribute(caption, "rotation")
+        : { x: 0, y: 0, z: 0 };
+      const normalX = Math.sin(THREE.MathUtils.degToRad(rotation.y));
+      const normalZ = Math.cos(THREE.MathUtils.degToRad(rotation.y));
+      const width = Number(caption.getAttributeNode("width").value);
+      const height = Number(caption.getAttribute("data-text-height")) || 0.14;
+
+      addCanvasText(
+        scene,
+        caption.getAttribute("value"),
+        width,
+        height,
+        { x: position.x + normalX * 0.015, y: position.y, z: position.z + normalZ * 0.015 },
+        rotation,
+        caption.getAttributeNode("color").value
+      );
+      caption.setAttribute("visible", false);
+    });
+
+    document.querySelectorAll("a-entity[data-id] > a-text").forEach(label => {
+      const marker = label.parentElement;
+      const id = marker.getAttribute("data-id");
+      const labelValue = label.getAttribute("value") || "";
+      const title = labelValue.trim();
+      const direction = id === "3" || id === "4" || id === "5" || id === "7" ? -1 : 1;
+      const labelY = id === "6" ? -0.55 : 0.28;
+      const cardWidth = Math.min(2.35, Math.max(1.65, 0.95 + labelValue.length * 0.065));
+      const cardCenter = direction * (0.3 + cardWidth / 2);
+      const accent = puntos[id].color;
+      const labelGroup = agregarEntidad(marker, "a-entity", {
+        class: "point-label",
+        position: `${cardCenter} ${labelY} 0`,
+        visible: false
+      });
+
+      addPlane(labelGroup, "0 0 -0.035", cardWidth, 0.4, "#fff3dc", null, 0.9);
+      addPlane(labelGroup, `${-direction * (cardWidth / 2 - 0.035)} 0 -0.012`, 0.045, 0.27, accent);
+      addCanvasText(
+        labelGroup,
+        title,
+        cardWidth - 0.12,
+        0.34,
+        { x: 0, y: 0, z: 0.015 },
+        { x: 0, y: 0, z: 0 },
+        "#31594e"
+      );
+      marker.setAttribute("nearby-label-visibility", "distance: 3.5");
+      label.setAttribute("value", title);
+      label.setAttribute("position", `${cardCenter} ${labelY} 0.015`);
+      label.setAttribute("scale", "1 1 1");
+      label.setAttribute("width", String(cardWidth - 0.12));
+      label.setAttribute("color", "#31594e");
+      label.setAttribute("align", "center");
+      label.setAttribute("anchor", "center");
+      label.setAttribute("baseline", "center");
+      label.setAttribute("visible", false);
+    });
+
     function agregarRostro(personaje, datos) {
       const { skin, hair, headY, radius, hairstyle, accent, glasses } = datos;
       const faceZ = -radius * 0.86;

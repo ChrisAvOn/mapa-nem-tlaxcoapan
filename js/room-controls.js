@@ -59,6 +59,8 @@
         if (bounds.isEmpty()) return;
 
         const size = bounds.getSize(new THREE.Vector3());
+        // Low floor objects are stepped over instead of acting as walls.
+        if (bounds.min.y <= 0.12 && bounds.max.y <= 0.6) return;
         if (size.y < 0.08 || Math.max(size.x, size.z) < 0.11) return;
 
         this.colliders.push({
