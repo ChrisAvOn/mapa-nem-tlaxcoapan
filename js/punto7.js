@@ -1,0 +1,2 @@
+const preguntas = ["¿Qué ayuda a que la llegada a la escuela sea tranquila y acogedora?", "¿Qué juego o relato de casa podríamos compartir en el aula?", "¿Cómo nos comunicamos con respeto cuando algo preocupa?"]; let indice = 0;
+    document.getElementById("actividad").addEventListener("click", () => { indice = (indice + 1) % preguntas.length; document.getElementById("reto").textContent = preguntas[indice]; });

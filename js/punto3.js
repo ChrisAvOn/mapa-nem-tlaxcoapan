@@ -1,0 +1,2 @@
+const preguntas = ["¿Todas las niñas y los niños tienen una forma accesible de participar?", "¿A quién escuchamos cuando hacemos un acuerdo?", "¿Qué actividad ayuda al bienestar y a expresar emociones sin estereotipos?"]; let indice = 0;
+    document.getElementById("actividad").addEventListener("click", () => { indice = (indice + 1) % preguntas.length; document.getElementById("reto").textContent = preguntas[indice]; });

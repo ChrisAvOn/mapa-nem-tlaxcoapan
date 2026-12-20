@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Punto 2 · Campos formativos | Aula NEM</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="../css/punto2.css">
+  <link rel="stylesheet" href="../css/punto-ar.css">
+</head>
+<body>
+  <header class="top"><div class="topline"><div><p class="eyebrow">Punto 2 · Campos formativos</p><h1>Cuatro miradas, una convivencia</h1></div><a class="back" href="../index.html">← Volver al aula</a></div><p>Preescolar Josefina Rabling · Fase 2 · Tlaxcoapan, Hidalgo</p></header>
+  <video id="cameraFeed" autoplay playsinline muted aria-hidden="true"></video>
+  <a-scene embedded renderer="alpha: true; antialias: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-entity camera look-controls="mouseEnabled: false; touchEnabled: true; magicWindowTrackingEnabled: true" wasd-controls="acceleration: 18"></a-entity>
+      <a-entity position="0 -0.18 -3.7" scale="0.68 0.68 0.68">
+        <a-torus position="0 0.25 0" radius="1" radius-tubular="0.035" color="#e0ad49" animation="property: rotation; to: 0 0 360; dur: 14000; loop: true"></a-torus>
+        <a-sphere position="-0.7 0.42 0" radius="0.28" color="#f0c458" animation="property: position; to: -0.7 0.55 0; dir: alternate; dur: 1100; loop: true"></a-sphere>
+        <a-text value="SENTIR" position="-0.7 -0.05 0" width="1.1" align="center" color="#396e5b"></a-text>
+        <a-plane position="0 0.42 0" width="0.7" height="0.42" color="#78b8cf" animation="property: position; to: 0 0.54 0; dir: alternate; dur: 1300; loop: true">
+          <a-text value="HABLAR" position="0 0 0.02" width="1.1" align="center" color="#ffffff"></a-text>
+        </a-plane>
+        <a-cylinder position="0.7 0.35 0" radius="0.24" height="0.42" color="#7ab07c"></a-cylinder>
+        <a-cone position="0.7 0.77 0" radius-bottom="0.2" radius-top="0.02" height="0.35" color="#d97854" animation="property: rotation; to: 0 360 0; dur: 6000; loop: true"></a-cone>
+        <a-text value="CUIDAR" position="0.7 -0.05 0" width="1.1" align="center" color="#396e5b"></a-text>
+        <a-box position="0 0.08 0.25" width="0.42" height="0.42" depth="0.42" color="#9b7ab8" animation="property: rotation; to: 0 360 0; dur: 9000; loop: true"></a-box>
+        <a-text value="OBSERVAR Y PROBAR" position="0 -0.48 0" width="2.7" align="center" color="#835c9d"></a-text>
+      </a-entity>
+      <a-plane position="0 1.15 -4.5" scale="0.55 0.55 0.55" width="2.9" height="0.95" color="#fff9e9" opacity="0.95">
+        <a-text value="UNA SITUACION, CUATRO MIRADAS" position="0 0.3 0.02" width="2.7" align="center" color="#396e5b"></a-text>
+        <a-text value="HUMANO Y COMUNITARIO · LENGUAJES" position="0 0.08 0.02" width="2.7" align="center" color="#3a7690"></a-text>
+        <a-text value="ETICA, NATURALEZA Y SOCIEDADES" position="0 -0.14 0.02" width="2.7" align="center" color="#ad682f"></a-text>
+        <a-text value="SABERES Y PENSAMIENTO CIENTIFICO" position="0 -0.36 0.02" width="2.7" align="center" color="#835c9d"></a-text>
+      </a-plane>
+    <a-light type="ambient" intensity="1"></a-light>
+  </a-scene>
+  <section class="bottom">
+    <p class="eyebrow">Una misma situación, cuatro campos que se relacionan</p>
+    <p><strong>De lo Humano y lo Comunitario:</strong> reconocer emociones y ensayar la calma. <strong>Lenguajes:</strong> contar lo ocurrido, escuchar y representar acuerdos con títeres. <strong>Ética, Naturaleza y Sociedades:</strong> construir reglas justas y cuidar el bienestar. <strong>Saberes y Pensamiento Científico:</strong> observar patrones, contar turnos y probar qué estrategias ayudan.</p>
+    <div class="buttons"><button id="activarCamara" type="button">Activar cámara</button><button id="actividad" type="button">Ver una propuesta</button></div>
+    <p id="reto" aria-live="polite">Después del cuento, cada quien elige cómo expresar lo que siente.</p>
+    <p class="notice" id="cameraStatus" role="status">Computadora: no necesitas activar la cámara; mueve el cursor para mirar, usa W/A/S/D para moverte y la rueda para zoom. Teléfono: mueve o arrastra; pellizca para zoom.</p>
+  </section>
+  <script src="../js/punto2.js"></script>
+  <script src="../js/punto-ar.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Punto 6 · Programa analítico | Aula NEM</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="../css/punto6.css">
+  <link rel="stylesheet" href="../css/punto-ar.css">
+</head>
+<body>
+  <header class="top"><div class="topline"><div><p class="eyebrow">Punto 6 · Programa analítico</p><h1>Del currículo nacional a nuestro contexto</h1></div><a class="back" href="../index.html">← Volver al aula</a></div><p>Preescolar Josefina Rabling · Fase 2 · Tlaxcoapan, Hidalgo</p></header>
+  <video id="cameraFeed" autoplay playsinline muted aria-hidden="true"></video>
+  <a-scene embedded renderer="alpha: true; antialias: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-entity camera look-controls="mouseEnabled: false; touchEnabled: true; magicWindowTrackingEnabled: true" wasd-controls="acceleration: 18"></a-entity>
+      <a-entity position="0 -0.18 -3.7" scale="0.68 0.68 0.68">
+        <a-torus position="0 0.18 0" radius="1.18" radius-tubular="0.035" color="#d8a44c" animation="property: rotation; to: 0 0 360; dur: 16000; loop: true"></a-torus>
+        <a-box position="-0.78 0.28 0" width="0.43" height="0.55" depth="0.12" color="#d76b61" animation="property: rotation; to: 0 0 -8; dir: alternate; dur: 1200; loop: true"></a-box>
+        <a-text value="CUENTO" position="-0.78 -0.1 0.1" width="0.8" align="center" color="#ffffff"></a-text>
+        <a-sphere position="0 0.3 0" radius="0.3" color="#e1ae48" animation="property: scale; to: 1.2 1.2 1.2; dir: alternate; dur: 1000; loop: true"></a-sphere>
+        <a-text value="EMOCION" position="0 -0.1 0.32" width="0.9" align="center" color="#ffffff"></a-text>
+        <a-plane position="0.78 0.28 0" width="0.58" height="0.52" color="#7daf83"></a-plane>
+        <a-text value="ACUERDOS" position="0.78 0.28 0.02" width="0.9" align="center" color="#ffffff"></a-text>
+        <a-sphere position="-0.55 0.82 0" radius="0.12" color="#6ba6c1" animation="property: position; to: 0.55 0.82 0; dur: 2100; loop: true"></a-sphere>
+        <a-text value="LEER → CONVERSAR → ACORDAR" position="0 -0.55 0" width="2.9" align="center" color="#20554a"></a-text>
+      </a-entity>
+      <a-plane position="0 1.15 -4.5" scale="0.55 0.55 0.55" width="2.8" height="0.8" color="#fff9e9" opacity="0.95">
+        <a-text value="CONTENIDOS + PDA DE FASE 2" position="0 0.2 0.02" width="2.6" align="center" color="#396e5b"></a-text>
+        <a-text value="SABERES DE FAMILIAS Y COMUNIDAD" position="0 -0.18 0.02" width="2.6" align="center" color="#ad682f"></a-text>
+      </a-plane>
+    <a-light type="ambient" intensity="1"></a-light>
+  </a-scene>
+  <section class="bottom">
+    <p class="eyebrow">Ejemplo de articulación curricular</p>
+    <p>Se contextualizan contenidos y procesos de desarrollo de aprendizaje de Fase 2 vinculados con emociones, diálogo, convivencia y participación, junto con saberes locales que aportan las familias y la comunidad de Tlaxcoapan. Secuencia: leer un cuento, reconocer emociones, construir acuerdos con dibujos y observar durante la semana cuáles ayudan. Los acuerdos se revisan con el grupo, no se imponen como castigo.</p>
+    <div class="buttons"><button id="activarCamara" type="button">Activar cámara</button><button id="actividad" type="button">Recorrer la secuencia</button></div><p id="reto" aria-live="polite">1. Leemos un cuento y conversamos sobre lo que siente cada personaje.</p>
+    <p class="notice" id="cameraStatus" role="status">Computadora: no necesitas activar la cámara; mueve el cursor para mirar, usa W/A/S/D para moverte y la rueda para zoom. Teléfono: mueve o arrastra; pellizca para zoom.</p>
+  </section>
+  <script src="../js/punto6.js"></script>
+  <script src="../js/punto-ar.js"></script>
+</body>
+</html>

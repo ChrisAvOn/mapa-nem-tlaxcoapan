@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Punto 7 · Participación familiar | Aula NEM</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="../css/punto7.css">
+  <link rel="stylesheet" href="../css/punto-ar.css">
+</head>
+<body>
+  <header class="top"><div class="topline"><div><p class="eyebrow">Punto 7 · Participación comunitaria</p><h1>Familias y escuela: un mismo equipo</h1></div><a class="back" href="../index.html">← Volver al aula</a></div><p>Preescolar Josefina Rabling · Fase 2 · Tlaxcoapan, Hidalgo</p></header>
+  <video id="cameraFeed" autoplay playsinline muted aria-hidden="true"></video>
+  <a-scene embedded renderer="alpha: true; antialias: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-entity camera look-controls="mouseEnabled: false; touchEnabled: true; magicWindowTrackingEnabled: true" wasd-controls="acceleration: 18"></a-entity>
+      <a-entity position="0 -0.18 -3.7" scale="0.68 0.68 0.68">
+        <a-torus position="0 0.2 0" radius="1.05" radius-tubular="0.04" color="#bd7391" animation="property: rotation; to: 0 0 360; dur: 12000; loop: true"></a-torus>
+        <a-box position="-0.78 0.18 0" width="0.62" height="0.56" depth="0.32" color="#e4b74f"></a-box>
+        <a-cone position="-0.78 0.62 0" radius-bottom="0.48" radius-top="0" height="0.42" color="#d97854"></a-cone>
+        <a-text value="CASA" position="-0.78 -0.22 0" width="0.9" align="center" color="#20554a"></a-text>
+        <a-box position="0.78 0.18 0" width="0.62" height="0.56" depth="0.32" color="#74a9bc"></a-box>
+        <a-box position="0.78 0.62 0" width="0.72" height="0.1" depth="0.38" color="#d97854"></a-box>
+        <a-text value="ESCUELA" position="0.78 -0.22 0" width="1" align="center" color="#20554a"></a-text>
+        <a-sphere position="-0.5 0.72 0" radius="0.13" color="#e4b74f" animation="property: position; to: 0.5 0.72 0; dur: 2600; loop: true"></a-sphere>
+        <a-sphere position="0.5 0.72 0" radius="0.13" color="#78aa7b" animation="property: position; to: -0.5 0.72 0; dur: 2600; loop: true"></a-sphere>
+        <a-text value="COMPARTIR SABERES · CUIDAR · ACORDAR" position="0 -0.6 0" width="3.1" align="center" color="#20554a"></a-text>
+      </a-entity>
+      <a-plane position="0 1.15 -4.5" scale="0.55 0.55 0.55" width="2.8" height="0.9" color="#fff9e9" opacity="0.95">
+        <a-text value="ESCUCHAR SIN JUZGAR" position="0 0.27 0.02" width="2.6" align="center" color="#396e5b"></a-text>
+        <a-text value="ACORDAR RUTINAS POSIBLES" position="0 0.03 0.02" width="2.6" align="center" color="#3a7690"></a-text>
+        <a-text value="CUIDAR LA PRIVACIDAD" position="0 -0.22 0.02" width="2.6" align="center" color="#ad682f"></a-text>
+      </a-plane>
+    <a-light type="ambient" intensity="1"></a-light>
+  </a-scene>
+  <section class="bottom">
+    <p class="eyebrow">Corresponsabilidad con buen trato</p>
+    <p>Invitamos a las familias a compartir juegos, relatos, palabras y estrategias de cuidado. Escuela y hogar acuerdan rutinas predecibles para entrada, juego y despedida. La comunicación describe hechos concretos, escucha perspectivas y protege la privacidad: evita etiquetas y juicios sobre niñas, niños o sus familias.</p>
+    <div class="buttons"><button id="activarCamara" type="button">Activar cámara</button><button id="actividad" type="button">Proponer una conversación</button></div><p id="reto" aria-live="polite">¿Qué ayuda a que la llegada a la escuela sea tranquila y acogedora?</p>
+    <p class="notice" id="cameraStatus" role="status">Computadora: no necesitas activar la cámara; mueve el cursor para mirar, usa W/A/S/D para moverte y la rueda para zoom. Teléfono: mueve o arrastra; pellizca para zoom.</p>
+  </section>
+  <script src="../js/punto7.js"></script>
+  <script src="../js/punto-ar.js"></script>
+</body>
+</html>

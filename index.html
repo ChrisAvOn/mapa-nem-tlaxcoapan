@@ -1,144 +1,329 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aula 3D NEM - Preescolar Josefina Rabling</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#165b55">
+  <title>Un aula que aprende a convivir | Maqueta NEM</title>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <style>
-    body { margin: 0; overflow: hidden; font-family: Arial, sans-serif; }
-    .hud-top {
-      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 10;
-      background: rgba(15, 23, 42, 0.85); color: #fff;
-      padding: 8px 14px; border-radius: 10px; font-size: 13px;
-      pointer-events: none;
-    }
-    .hud-top strong { display: block; font-size: 14px; }
-    .panel {
-      position: fixed; bottom: 16px; left: 16px; right: 16px; z-index: 20;
-      max-width: 460px; margin: 0 auto;
-      background: #ffffff; color: #111827;
-      border-radius: 12px; padding: 14px 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      display: none;
-    }
-    .panel.show { display: block; }
-    .panel h3 { margin: 0 0 6px; font-size: 15px; color: #0f172a; }
-    .panel p { margin: 0 0 10px; font-size: 13px; line-height: 1.45; color: #334155; }
-    .panel button {
-      background: #0f172a; color: #fff; border: none;
-      padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px;
-    }
-  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-  <div class="hud-top">
-    <strong>Aula 3D Interactiva · Preescolar Josefina Rabling (Tlaxcoapan)</strong>
-    Arastra para girar · WASD/flechas para caminar · Toca los puntos de colores (1–7)
-  </div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">✿</div><div><strong>Un aula que aprende a convivir</strong><span>Maqueta interactiva · Preescolar Josefina Rabling · Tlaxcoapan, Hidalgo</span></div></div>
+  </header>
 
-  <div id="infoPanel" class="panel">
-    <h3 id="panelTitle"></h3>
-    <p id="panelText"></p>
-    <button onclick="document.getElementById('infoPanel').classList.remove('show')">Cerrar</button>
-  </div>
-
-  <a-scene background="color: #dbeafe" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
-    <!-- Cámara con movimiento -->
-    <a-entity id="rig" position="0 0 5.5">
-      <a-camera look-controls wasd-controls position="0 1.6 0"></a-camera>
+  <main class="layout" aria-label="Vista previa de los puntos del aula">
+    <section class="card detail-card" id="detailCard" aria-live="polite">
+      <button class="close" id="closeDetail" type="button" aria-label="Cerrar vista previa">Cerrar</button>
+      <p class="eyebrow">Punto enfocado · Vista previa</p>
+      <p class="eyebrow" id="detailPlace"></p>
+      <h2 id="detailTitle"></h2>
+      <p class="detail-copy" id="detailText"></p>
+      <div id="detailBadges"></div>
+      <div class="qr-row">
+        <div class="qr-box" id="qrCode" aria-label="Código QR de la experiencia"></div>
+        <div class="qr-copy"><strong id="qrHeading">Código QR de la experiencia</strong><br><span id="qrMessage">El código abre la escena RA en una página accesible desde tu teléfono.</span><br><a id="openExperience" href="#">Abrir experiencia</a></div>
+      </div>
+    </section>
+  </main>
+  <div class="scene-help" id="sceneHelp">Apunta con la mira para abrir un punto · Arrastra con un dedo para mirar y pellizca para acercar o alejar</div>
+  <button class="motion-button" id="enableMotion" type="button" hidden>Activar movimiento</button>
+  <script src="js/cursor-look.js"></script>
+  <script src="js/room-controls.js"></script>
+  <a-scene embedded background="color: #eddfcf" renderer="colorManagement: true; antialias: true; shadowMapEnabled: true; shadowMapType: pcfsoft" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-entity id="rig" position="0 1.65 5.6" room-controls>
+      <a-camera position="0 0 0" fov="75" cursor-look look-controls="mouseEnabled: false; touchEnabled: true; magicWindowTrackingEnabled: true" wasd-controls="enabled: false">
+        <a-entity id="gazeCursor" cursor="fuse: true; fuseTimeout: 700" raycaster="objects: .clickable; far: 20" geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02" material="color: #165b55; shader: flat" position="0 0 -1"></a-entity>
+      </a-camera>
     </a-entity>
+    <a-light type="ambient" color="#fff0db" intensity="0.62"></a-light>
+    <a-light type="directional" position="-5 7.5 -13" color="#ffd79b" intensity="0.9" light="castShadow: true; shadowMapWidth: 1024; shadowMapHeight: 1024; shadowCameraLeft: -10; shadowCameraRight: 10; shadowCameraTop: 8; shadowCameraBottom: -8; shadowBias: -0.0005"></a-light>
+    <a-light type="point" position="-2.5 3.2 -4.6" intensity="0.24" color="#ffe9c9"></a-light>
 
-    <!-- Luces -->
-    <a-light type="ambient" intensity="0.7"></a-light>
-    <a-light type="directional" position="3 6 4" intensity="0.8"></a-light>
+    <!-- Aula con techo y una entrada frontal abierta para conservar el acceso -->
+    <a-plane position="0 0 0" rotation="-90 0 0" width="14" height="13" color="#a96c43"></a-plane>
+    <a-entity id="tileGrid"></a-entity>
+    <a-box position="0 0.95 -6.5" width="14" height="1.9" depth="0.2" color="#e7c19f"></a-box>
+    <a-box position="0 4 -6.5" width="14" height="0.4" depth="0.2" color="#e7c19f"></a-box>
+    <a-box position="-6.84 2.85 -6.5" width="0.32" height="1.9" depth="0.2" color="#e7c19f"></a-box>
+    <a-box position="-2.15 2.85 -6.5" width="0.15" height="1.9" depth="0.2" color="#e7c19f"></a-box>
+    <a-box position="2.49 2.85 -6.5" width="0.23" height="1.9" depth="0.2" color="#e7c19f"></a-box>
+    <a-box position="6.75 2.85 -6.5" width="0.5" height="1.9" depth="0.2" color="#e7c19f"></a-box>
+    <a-box position="-7 2.1 0" width="0.2" height="4.2" depth="13" color="#e7c19f"></a-box>
+    <a-box position="7 2.1 0" width="0.2" height="4.2" depth="13" color="#e7c19f"></a-box>
+    <a-box position="-3.95 2.1 6.5" width="6.1" height="4.2" depth="0.2" color="#e7c19f"></a-box>
+    <a-box position="3.95 2.1 6.5" width="6.1" height="4.2" depth="0.2" color="#e7c19f"></a-box>
+    <a-box position="0 3.2 6.5" width="1.8" height="2" depth="0.2" color="#e7c19f"></a-box>
+    <a-box position="-0.95 1.1 6.42" width="0.12" height="2.2" depth="0.24" color="#a8663d"></a-box>
+    <a-box position="0.95 1.1 6.42" width="0.12" height="2.2" depth="0.24" color="#a8663d"></a-box>
+    <a-box position="0 2.22 6.42" width="2.02" height="0.16" depth="0.24" color="#a8663d"></a-box>
+    <a-box id="classroomRoof" position="0 4.3 0" width="14.3" height="0.2" depth="13.3" color="#f4ebdc"></a-box>
+    <!-- Patio escolar al exterior, visible a traves de los ventanales -->
+    <a-entity id="schoolyard">
+      <a-plane id="yardGround" position="0 -0.025 0" rotation="-90 0 0" width="200" height="200" color="#8ea96d"></a-plane>
+      <a-plane position="-1.55 -0.012 -17" rotation="-90 0 0" width="1.45" height="20.7" color="#c9b58e"></a-plane>
+      <a-plane position="1.55 -0.012 -17" rotation="-90 0 0" width="1.45" height="20.7" color="#c9b58e"></a-plane>
+      <a-plane position="0 -0.01 -27.1" rotation="-90 0 0" width="6" height="1.8" color="#c9b58e"></a-plane>
+      <a-plane position="0 -0.01 -36" rotation="-90 0 0" width="6.2" height="16" color="#aa9274"></a-plane>
+      <a-plane position="0 -0.01 12.7" rotation="-90 0 0" width="3.5" height="10.6" color="#c9b58e"></a-plane>
+      <a-sky id="yardSky" color="#b7d8e2" radius="120"></a-sky>
+      <!-- Muro perimetral continuo alrededor de todo el kinder, con accesos al frente y al patio -->
+      <a-box position="-9.25 1.2 -28" width="13.5" height="2.4" depth="0.2" color="#d5b894"></a-box>
+      <a-box position="9.25 1.2 -28" width="13.5" height="2.4" depth="0.2" color="#d5b894"></a-box>
+      <a-box position="-9.25 2.42 -28" width="13.5" height="0.14" depth="0.26" color="#a96c43"></a-box>
+      <a-box position="9.25 2.42 -28" width="13.5" height="0.14" depth="0.26" color="#a96c43"></a-box>
+      <a-box position="-2.5 1.3 -28" width="0.24" height="2.6" depth="0.3" color="#a96c43"></a-box>
+      <a-box position="2.5 1.3 -28" width="0.24" height="2.6" depth="0.3" color="#a96c43"></a-box>
+      <a-box position="0 2.58 -28" width="5.2" height="0.16" depth="0.3" color="#a96c43"></a-box>
+      <a-box position="-15.9 1.2 -5" width="0.2" height="2.4" depth="46" color="#d5b894"></a-box>
+      <a-box position="15.9 1.2 -5" width="0.2" height="2.4" depth="46" color="#d5b894"></a-box>
+      <a-box position="-15.9 2.42 -5" width="0.26" height="0.14" depth="46" color="#a96c43"></a-box>
+      <a-box position="15.9 2.42 -5" width="0.26" height="0.14" depth="46" color="#a96c43"></a-box>
+      <a-box position="-9.25 1.2 18" width="13.5" height="2.4" depth="0.2" color="#d5b894"></a-box>
+      <a-box position="9.25 1.2 18" width="13.5" height="2.4" depth="0.2" color="#d5b894"></a-box>
+      <a-box position="-9.25 2.42 18" width="13.5" height="0.14" depth="0.26" color="#a96c43"></a-box>
+      <a-box position="9.25 2.42 18" width="13.5" height="0.14" depth="0.26" color="#a96c43"></a-box>
+      <a-box position="-2.5 1.3 18" width="0.24" height="2.6" depth="0.3" color="#a96c43"></a-box>
+      <a-box position="2.5 1.3 18" width="0.24" height="2.6" depth="0.3" color="#a96c43"></a-box>
+      <a-box position="0 2.58 18" width="5.2" height="0.16" depth="0.3" color="#a96c43"></a-box>
+      <a-cylinder position="-5.5 0.02 -9.8" radius="1.2" height="0.08" color="#758d4d"></a-cylinder>
+      <a-box position="-5.5 1.1 -9.8" width="0.13" height="2.2" depth="0.13" color="#805a3b"></a-box>
+      <a-sphere position="-5.5 3.05 -9.8" radius="1.02" color="#70995d"></a-sphere>
+      <a-sphere position="-5.15 3.55 -9.85" radius="0.72" color="#7fa96a"></a-sphere>
+      <a-cylinder position="0 0.02 -10.4" radius="0.76" height="0.08" color="#758d4d"></a-cylinder>
+      <a-box position="0 1.15 -10.4" width="0.14" height="2.3" depth="0.14" color="#805a3b"></a-box>
+      <a-sphere position="0 3.1 -10.4" radius="1.08" color="#668f59"></a-sphere>
+      <a-sphere position="0.38 3.55 -10.35" radius="0.72" color="#7ba567"></a-sphere>
+      <a-cylinder position="5.45 0.02 -9.8" radius="1.2" height="0.08" color="#758d4d"></a-cylinder>
+      <a-box position="5.45 1.1 -9.8" width="0.13" height="2.2" depth="0.13" color="#805a3b"></a-box>
+      <a-sphere position="5.45 3.05 -9.8" radius="1.02" color="#70995d"></a-sphere>
+      <a-sphere position="5.1 3.55 -9.85" radius="0.72" color="#7fa96a"></a-sphere>
+      <a-sphere position="-8.5 0.6 -16.2" radius="0.72" scale="1.5 0.85 1" color="#6e955b"></a-sphere>
+      <a-sphere position="8.5 0.6 -16.2" radius="0.72" scale="1.5 0.85 1" color="#6e955b"></a-sphere>
+      <a-box position="-9 0.42 -13.8" width="1.9" height="0.14" depth="0.55" color="#986743"></a-box>
+      <a-box position="-9.75 0.21 -13.8" width="0.09" height="0.42" depth="0.09" color="#343b3b"></a-box>
+      <a-box position="-8.25 0.21 -13.8" width="0.09" height="0.42" depth="0.09" color="#343b3b"></a-box>
+      <a-box position="-5.7 2.2 -35" width="4.5" height="4.4" depth="4.5" color="#d8bd98"></a-box>
+      <a-box position="-5.7 4.47 -35" width="4.8" height="0.18" depth="4.8" color="#a96548"></a-box>
+      <a-box position="-6.7 1.5 -32.68" width="0.85" height="1.7" depth="0.08" color="#805a3b"></a-box>
+      <a-box position="-4.7 2.8 -32.7" width="1" height="1" depth="0.08" color="#78a9ad"></a-box>
+      <a-box position="5.7 2.3 -38" width="5" height="4.6" depth="5" color="#e5cdb0"></a-box>
+      <a-box position="5.7 4.67 -38" width="5.3" height="0.18" depth="5.3" color="#bd7956"></a-box>
+      <a-box position="4.3 2.8 -35.45" width="1" height="1" depth="0.08" color="#78a9ad"></a-box>
+      <a-box position="6.8 1.6 -35.45" width="0.85" height="1.8" depth="0.08" color="#805a3b"></a-box>
+      <a-box position="-12 2 -37" width="4.8" height="4" depth="4.7" color="#e8c99e"></a-box>
+      <a-box position="-12 4.07 -37" width="5.1" height="0.18" depth="5" color="#a96548"></a-box>
+      <a-box position="-13.2 1.5 -34.62" width="0.82" height="1.7" depth="0.08" color="#805a3b"></a-box>
+      <a-box position="-10.5 2.6 -34.62" width="0.95" height="0.9" depth="0.08" color="#78a9ad"></a-box>
+      <a-box position="12 2.1 -40" width="5.2" height="4.2" depth="5" color="#d9c7a6"></a-box>
+      <a-box position="12 4.27 -40" width="5.5" height="0.18" depth="5.3" color="#bd7956"></a-box>
+      <a-box position="10.8 2.7 -37.45" width="0.95" height="0.9" depth="0.08" color="#78a9ad"></a-box>
+      <a-box position="13.4 1.5 -37.45" width="0.82" height="1.7" depth="0.08" color="#805a3b"></a-box>
+      <a-box position="-6.5 1.35 25" width="5.2" height="2.7" depth="4.6" color="#d6b995"></a-box>
+      <a-box position="-6.5 2.77 25" width="5.5" height="0.16" depth="4.9" color="#a96548"></a-box>
+      <a-box position="-7.5 0.9 22.65" width="0.85" height="1.7" depth="0.08" color="#805a3b"></a-box>
+      <a-box position="-5.3 1.85 22.65" width="1" height="0.85" depth="0.08" color="#78a9ad"></a-box>
+      <a-box position="6.5 1.5 29" width="5.5" height="3" depth="5" color="#e4d0b1"></a-box>
+      <a-box position="6.5 3.07 29" width="5.8" height="0.16" depth="5.3" color="#bd7956"></a-box>
+      <a-box position="5.2 1.9 26.45" width="1" height="0.85" depth="0.08" color="#78a9ad"></a-box>
+      <a-box position="7.7 0.95 26.45" width="0.85" height="1.7" depth="0.08" color="#805a3b"></a-box>
+      <a-sphere position="-20 -1.5 -56" radius="1" scale="22 6.5 13" color="#97aa78"></a-sphere>
+      <a-sphere position="18 -2 -62" radius="1" scale="25 7 15" color="#829969"></a-sphere>
+      <a-sphere position="-63 -1.5 -12" radius="1" scale="18 4.5 18" color="#91a676"></a-sphere>
+      <a-sphere position="64 -2 -9" radius="1" scale="20 5 19" color="#829969"></a-sphere>
+      <a-circle position="-4 9.8 -48.1" radius="2.1" material="shader: flat; color: #ffe7a7; transparent: true; opacity: 0.24; depthWrite: false; side: double"></a-circle>
+      <a-circle position="-4 9.8 -47.9" radius="1.15" material="shader: flat; color: #ffd36b; side: double"></a-circle>
+      <a-sphere class="cloud" position="-8.8 7.4 -38" radius="1.35" material="shader: flat; color: #fffdf5"></a-sphere>
+      <a-sphere class="cloud" position="-7.4 7.65 -38" radius="1.05" material="shader: flat; color: #fffdf5"></a-sphere>
+      <a-sphere class="cloud" position="-9.9 7.5 -38" radius="0.95" material="shader: flat; color: #fffdf5"></a-sphere>
+      <a-sphere class="cloud" position="6.8 7.7 -41" radius="1.4" material="shader: flat; color: #fffdf5"></a-sphere>
+      <a-sphere class="cloud" position="8.3 7.9 -41" radius="1.05" material="shader: flat; color: #fffdf5"></a-sphere>
+      <a-sphere class="cloud" position="5.6 7.55 -41" radius="0.95" material="shader: flat; color: #fffdf5"></a-sphere>
+      <a-sphere class="cloud" position="-8.8 7.4 35" radius="1.35" material="shader: flat; color: #fffdf5"></a-sphere>
+      <a-sphere class="cloud" position="-7.4 7.65 35" radius="1.05" material="shader: flat; color: #fffdf5"></a-sphere>
+      <a-sphere class="cloud" position="-9.9 7.5 35" radius="0.95" material="shader: flat; color: #fffdf5"></a-sphere>
+      <a-sphere class="cloud" position="6.8 7.7 38" radius="1.4" material="shader: flat; color: #fffdf5"></a-sphere>
+      <a-sphere class="cloud" position="8.3 7.9 38" radius="1.05" material="shader: flat; color: #fffdf5"></a-sphere>
+      <a-sphere class="cloud" position="5.6 7.55 38" radius="0.95" material="shader: flat; color: #fffdf5"></a-sphere>
+    </a-entity>
+    <!-- Cristal ligero y marcos de madera -->
+    <a-box class="window-pane" position="-4.45 2.85 -6.36" width="4.45" height="1.9" depth="0.07" material="color: #b7d9de; transparent: true; opacity: 0.2; roughness: 0.25; depthWrite: false"></a-box>
+    <a-box class="window-pane" position="0.15 2.85 -6.36" width="4.45" height="1.9" depth="0.07" material="color: #b7d9de; transparent: true; opacity: 0.2; roughness: 0.25; depthWrite: false"></a-box>
+    <a-box class="window-pane" position="4.55 2.85 -6.36" width="3.9" height="1.9" depth="0.07" material="color: #b7d9de; transparent: true; opacity: 0.2; roughness: 0.25; depthWrite: false"></a-box>
+    <a-box position="-6.72 2.85 -6.28" width="0.09" height="2.05" depth="0.12" color="#a8663d"></a-box>
+    <a-box position="-2.22 2.85 -6.28" width="0.09" height="2.05" depth="0.12" color="#a8663d"></a-box>
+    <a-box position="2.38 2.85 -6.28" width="0.09" height="2.05" depth="0.12" color="#a8663d"></a-box>
+    <a-box position="6.52 2.85 -6.28" width="0.09" height="2.05" depth="0.12" color="#a8663d"></a-box>
+    <a-box position="-4.45 2.85 -6.25" width="4.5" height="0.08" depth="0.14" color="#a8663d"></a-box>
+    <a-box position="0.15 2.85 -6.25" width="4.5" height="0.08" depth="0.14" color="#a8663d"></a-box>
+    <a-box position="4.55 2.85 -6.25" width="4" height="0.08" depth="0.14" color="#a8663d"></a-box>
+    <a-box position="-4.45 3.78 -6.25" width="0.08" height="0.08" depth="0.14" color="#a8663d"></a-box>
+    <a-box position="0.15 3.78 -6.25" width="0.08" height="0.08" depth="0.14" color="#a8663d"></a-box>
+    <a-box position="4.55 3.78 -6.25" width="0.08" height="0.08" depth="0.14" color="#a8663d"></a-box>
+    <!-- Repisa corrida y muebles bajos de materiales bajo las ventanas -->
+    <a-box position="-4.45 0.48 -5.95" width="4.35" height="0.95" depth="0.72" color="#986743"></a-box>
+    <a-box position="0.1 0.48 -5.95" width="4.35" height="0.95" depth="0.72" color="#986743"></a-box>
+    <a-box position="4.5 0.48 -5.95" width="4.05" height="0.95" depth="0.72" color="#986743"></a-box>
+    <a-box position="-4.45 0.93 -5.55" width="4.4" height="0.08" depth="0.78" color="#d4ae73"></a-box>
+    <a-box position="0.1 0.93 -5.55" width="4.4" height="0.08" depth="0.78" color="#d4ae73"></a-box>
+    <a-box position="4.5 0.93 -5.55" width="4.1" height="0.08" depth="0.78" color="#d4ae73"></a-box>
+    <a-box position="-4.45 0.34 -5.55" width="4.4" height="0.07" depth="0.78" color="#d4ae73"></a-box>
+    <a-box position="0.1 0.34 -5.55" width="4.4" height="0.07" depth="0.78" color="#d4ae73"></a-box>
+    <a-box position="4.5 0.34 -5.55" width="4.1" height="0.07" depth="0.78" color="#d4ae73"></a-box>
+    <!-- Cajas y material de colores a la vista -->
+    <a-box position="-5.9 0.5 -5.48" width="0.46" height="0.42" depth="0.4" color="#e6a848"></a-box>
+    <a-box position="-5.32 0.5 -5.48" width="0.46" height="0.42" depth="0.4" color="#5c9bab"></a-box>
+    <a-box position="-4.72 0.5 -5.48" width="0.46" height="0.42" depth="0.4" color="#8bb17b"></a-box>
+    <a-box position="-3.7 0.51 -5.48" width="0.46" height="0.42" depth="0.4" color="#d8765e"></a-box>
+    <a-box position="-3.1 0.51 -5.48" width="0.46" height="0.42" depth="0.4" color="#e6a848"></a-box>
+    <a-box position="-1.65 0.5 -5.48" width="0.46" height="0.42" depth="0.4" color="#5c9bab"></a-box>
+    <a-box position="-1.05 0.5 -5.48" width="0.46" height="0.42" depth="0.4" color="#d8765e"></a-box>
+    <a-box position="0.45 0.5 -5.48" width="0.46" height="0.42" depth="0.4" color="#8bb17b"></a-box>
+    <a-box position="1.05 0.5 -5.48" width="0.46" height="0.42" depth="0.4" color="#e6a848"></a-box>
+    <a-box position="3.35 0.5 -5.48" width="0.46" height="0.42" depth="0.4" color="#d8765e"></a-box>
+    <a-box position="3.95 0.5 -5.48" width="0.46" height="0.42" depth="0.4" color="#5c9bab"></a-box>
+    <a-box position="5.15 0.5 -5.48" width="0.46" height="0.42" depth="0.4" color="#8bb17b"></a-box>
+    <a-box position="5.75 0.5 -5.48" width="0.46" height="0.42" depth="0.4" color="#e6a848"></a-box>
+    <!-- Cuentos y cuadernos visibles en la repisa -->
+    <a-box position="-6.05 1.1 -5.7" width="0.16" height="0.28" depth="0.34" color="#ca695a"></a-box>
+    <a-box position="-5.83 1.1 -5.7" width="0.16" height="0.32" depth="0.34" color="#5897a8"></a-box>
+    <a-box position="-5.61 1.1 -5.7" width="0.16" height="0.25" depth="0.34" color="#e3b64c"></a-box>
+    <a-box position="-5.39 1.1 -5.7" width="0.16" height="0.3" depth="0.34" color="#79a66d"></a-box>
+    <a-box position="-1.85 1.1 -5.7" width="0.16" height="0.27" depth="0.34" color="#977bb0"></a-box>
+    <a-box position="-1.63 1.1 -5.7" width="0.16" height="0.31" depth="0.34" color="#e08b55"></a-box>
+    <a-box position="-1.41 1.1 -5.7" width="0.16" height="0.24" depth="0.34" color="#4d9a8b"></a-box>
+    <a-box position="3.15 1.1 -5.7" width="0.16" height="0.3" depth="0.34" color="#d57979"></a-box>
+    <a-box position="3.37 1.1 -5.7" width="0.16" height="0.25" depth="0.34" color="#6495b1"></a-box>
+    <a-box position="3.59 1.1 -5.7" width="0.16" height="0.32" depth="0.34" color="#e3b64c"></a-box>
 
-    <!-- Piso y paredes del aula -->
-    <a-plane position="0 0 0" rotation="-90 0 0" width="12" height="10" color="#fef3c7"></a-plane>
-    <a-box position="0 1.8 -5" width="12" height="3.6" depth="0.2" color="#f8fafc"></a-box>
-    <a-box position="-6 1.8 0" width="0.2" height="3.6" depth="10" color="#f1f5f9"></a-box>
-    <a-box position="6 1.8 0" width="0.2" height="3.6" depth="10" color="#f1f5f9"></a-box>
+    <!-- Pizarron blanco y producciones en la pared derecha -->
+    <a-box position="6.86 2.35 -0.45" width="0.12" height="1.55" depth="4.3" color="#f7f8f2"></a-box>
+    <a-box position="6.77 1.55 -0.45" width="0.08" height="0.12" depth="4.4" color="#a9a69a"></a-box>
+    <a-box position="6.77 3.16 -0.45" width="0.08" height="0.12" depth="4.4" color="#a9a69a"></a-box>
+    <a-box position="-6.86 2.65 0.2" width="0.08" height="1.05" depth="2.4" color="#fff3d4"></a-box>
+    <a-box position="-6.8 2.62 -1.45" width="0.1" height="0.75" depth="0.48" color="#dc8069"></a-box>
+    <a-box position="-6.8 2.62 -0.85" width="0.1" height="0.75" depth="0.48" color="#74a7bc"></a-box>
+    <a-box position="-6.8 2.62 -0.25" width="0.1" height="0.75" depth="0.48" color="#e5bb58"></a-box>
+    <a-text value="ACUERDOS DEL GRUPO" position="-6.72 2.86 0.72" rotation="0 90 0" width="2" color="#805a32" align="center"></a-text>
+    <a-circle position="-6.72 2.56 -1.45" rotation="0 90 0" radius="0.12" color="#f0c458"></a-circle>
+    <a-triangle position="-6.72 2.58 -0.85" rotation="0 90 0" vertex-a="0 0.16 0" vertex-b="-0.15 -0.12 0" vertex-c="0.15 -0.12 0" color="#79a66d"></a-triangle>
+    <a-circle position="-6.72 2.56 -0.25" rotation="0 90 0" radius="0.12" color="#6d9eb7"></a-circle>
+    <a-text value="COMPARTIMOS · CUIDAMOS · APRENDEMOS" position="-6.72 2.15 0.72" rotation="0 90 0" width="2.2" color="#49736a" align="center"></a-text>
+    <a-box position="-6.82 2.8 -3.75" width="0.08" height="1.15" depth="1.75" color="#fff8e9"></a-box>
+    <a-text value="¿COMO ME SIENTO?" position="-6.74 3.13 -3.75" rotation="0 90 0" width="1.65" color="#49645b" align="center"></a-text>
+    <a-sphere position="-6.72 2.77 -4.25" radius="0.2" color="#e6bf54"></a-sphere>
+    <a-sphere position="-6.72 2.77 -3.75" radius="0.2" color="#88b7c2"></a-sphere>
+    <a-sphere position="-6.72 2.77 -3.25" radius="0.2" color="#d98170"></a-sphere>
+    <!-- Puerta de entrada en la pared lateral -->
+    <a-box position="-6.83 1.05 5.15" width="0.12" height="2.1" depth="1.45" color="#a66f4b"></a-box>
+    <a-sphere position="-6.72 1.05 4.65" radius="0.07" color="#e5bf62"></a-sphere>
 
-    <!-- Pizarrón (P6) -->
-    <a-box position="0 1.8 -4.85" width="4" height="1.6" depth="0.1" color="#166534"></a-box>
+    <!-- Cuatro mesas largas con manteles blancos de lunares multicolor -->
+    <a-box position="-3.55 0.79 -2.8" width="3.35" height="0.09" depth="1.38" color="#c88a53"></a-box>
+    <a-box position="0.65 0.79 -2.8" width="3.35" height="0.09" depth="1.38" color="#c88a53"></a-box>
+    <a-box position="-3.15 0.79 0.15" width="3.35" height="0.09" depth="1.38" color="#c88a53"></a-box>
+    <a-box position="1.05 0.79 0.15" width="3.35" height="0.09" depth="1.38" color="#c88a53"></a-box>
+    <a-entity id="tableMaterials"></a-entity>
+    <!-- Patas negras de mesas -->
+    <a-cylinder position="-4.88 0.39 -3.31" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="-2.22 0.39 -3.31" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="-4.88 0.39 -2.29" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="-2.22 0.39 -2.29" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="-0.68 0.39 -3.31" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="1.98 0.39 -3.31" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="-0.68 0.39 -2.29" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="1.98 0.39 -2.29" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="-4.48 0.39 -0.36" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="-1.82 0.39 -0.36" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="-4.48 0.39 0.66" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="-1.82 0.39 0.66" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="-0.28 0.39 -0.36" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="2.38 0.39 -0.36" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="-0.28 0.39 0.66" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
+    <a-cylinder position="2.38 0.39 0.66" radius="0.045" height="0.76" color="#343b3b"></a-cylinder>
 
-    <!-- Puerta (P1) -->
-    <a-box position="-4.5 1.1 -4.85" width="1.2" height="2.2" depth="0.1" color="#92400e"></a-box>
+    <!-- Sillas naranjas pequenas alrededor de las mesas -->
+    <a-entity id="chairs"></a-entity>
+    <a-entity id="students"></a-entity>
+    <a-entity id="educator"></a-entity>
 
-    <!-- Escritorio docente (P5) -->
-    <a-box position="3.5 0.4 -3" width="1.8" height="0.8" depth="0.9" color="#78350f"></a-box>
+    <!-- Rincon de calma con tapete y cojines -->
+    <a-cylinder position="-5.25 0.07 3.05" radius="1.15" height="0.12" color="#b5d9c8"></a-cylinder>
+    <a-box position="-5.83 0.22 2.82" width="0.55" height="0.28" depth="0.48" color="#e7a27b"></a-box>
+    <a-box position="-4.72 0.22 3.22" width="0.55" height="0.28" depth="0.48" color="#f0c458"></a-box>
+    <a-sphere position="-5.25 0.33 3.45" radius="0.22" color="#7ab4c5"></a-sphere>
+    <a-text value="RINCON DE CALMA" position="-6.3 1.05 3.05" width="2.2" color="#24534a" align="center"></a-text>
 
-    <!-- Mesas de equipo (P3) -->
-    <a-box position="0 0.35 0" width="2.2" height="0.7" depth="1.2" color="#fbbf24"></a-box>
-    <a-box position="-3 0.35 0.5" width="1.8" height="0.7" depth="1.1" color="#60a5fa"></a-box>
+    <!-- Mesa docente y estante de lectura junto a la entrada -->
+    <a-box position="4.72 0.72 4.55" width="1.7" height="0.12" depth="0.9" color="#986743"></a-box>
+    <a-box position="4.05 0.36 4.22" width="0.08" height="0.72" depth="0.08" color="#343b3b"></a-box>
+    <a-box position="5.38 0.36 4.22" width="0.08" height="0.72" depth="0.08" color="#343b3b"></a-box>
+    <a-box position="4.05 0.36 4.88" width="0.08" height="0.72" depth="0.08" color="#343b3b"></a-box>
+    <a-box position="5.38 0.36 4.88" width="0.08" height="0.72" depth="0.08" color="#343b3b"></a-box>
+    <a-box position="5.95 0.7 1.45" width="0.72" height="1.4" depth="1.2" color="#986743"></a-box>
+    <a-box position="5.95 0.45 0.82" width="0.78" height="0.08" depth="1.25" color="#dbb773"></a-box>
+    <a-box position="5.95 0.94 0.82" width="0.78" height="0.08" depth="1.25" color="#dbb773"></a-box>
+    <a-box position="5.75 0.7 0.78" width="0.18" height="0.35" depth="0.3" color="#df7959"></a-box>
+    <a-box position="6.02 0.7 0.78" width="0.18" height="0.35" depth="0.3" color="#719fc1"></a-box>
+    <a-box position="6.24 0.7 0.78" width="0.16" height="0.35" depth="0.3" color="#efc153"></a-box>
+    <a-entity id="backpacks"></a-entity>
+    <!-- Decoracion sencilla de aula y lamparas -->
+    <a-box position="0 3.98 -6.18" width="12.2" height="0.035" depth="0.04" color="#9d7953"></a-box>
+    <a-triangle position="-5.4 3.78 -6.17" vertex-a="0 0 0" vertex-b="-0.32 0.38 0" vertex-c="0.32 0.38 0" color="#d87d64"></a-triangle>
+    <a-triangle position="-3.25 3.78 -6.17" vertex-a="0 0 0" vertex-b="-0.32 0.38 0" vertex-c="0.32 0.38 0" color="#f0c458"></a-triangle>
+    <a-triangle position="-1.1 3.78 -6.17" vertex-a="0 0 0" vertex-b="-0.32 0.38 0" vertex-c="0.32 0.38 0" color="#83ad79"></a-triangle>
+    <a-triangle position="1.05 3.78 -6.17" vertex-a="0 0 0" vertex-b="-0.32 0.38 0" vertex-c="0.32 0.38 0" color="#7daabd"></a-triangle>
+    <a-triangle position="3.2 3.78 -6.17" vertex-a="0 0 0" vertex-b="-0.32 0.38 0" vertex-c="0.32 0.38 0" color="#d87d64"></a-triangle>
+    <a-triangle position="5.35 3.78 -6.17" vertex-a="0 0 0" vertex-b="-0.32 0.38 0" vertex-c="0.32 0.38 0" color="#f0c458"></a-triangle>
+    <a-box position="-2.3 4.02 -1.8" width="2.6" height="0.06" depth="0.45" color="#fff9df"></a-box>
+    <a-box position="2.2 4.02 -1.8" width="2.6" height="0.06" depth="0.45" color="#fff9df"></a-box>
+    <!-- Ventilador mural y poster del aula -->
+    <a-torus position="6.74 3.45 -3.55" rotation="0 90 0" radius="0.42" radius-tubular="0.035" color="#d9e3df"></a-torus>
+    <a-sphere position="6.68 3.45 -3.55" radius="0.11" color="#869894"></a-sphere>
+    <a-box position="6.68 3.45 -3.55" width="0.1" height="0.65" depth="0.12" color="#a8b8b2"></a-box>
+    <a-box position="6.68 3.45 -3.55" rotation="0 0 60" width="0.1" height="0.65" depth="0.12" color="#a8b8b2"></a-box>
+    <a-box position="6.68 3.45 -3.55" rotation="0 0 -60" width="0.1" height="0.65" depth="0.12" color="#a8b8b2"></a-box>
+    <!-- Reloj y apoyos visuales para la rutina del dia -->
+    <a-cylinder position="6.78 3.45 1.9" rotation="0 0 90" radius="0.34" height="0.08" color="#fffdf6"></a-cylinder>
+    <a-torus position="6.72 3.45 1.9" rotation="0 90 0" radius="0.34" radius-tubular="0.035" color="#7b9188"></a-torus>
+    <a-box position="6.7 3.45 1.9" width="0.035" height="0.24" depth="0.025" color="#42645b"></a-box>
+    <a-box position="6.7 3.52 1.98" rotation="25 0 0" width="0.035" height="0.18" depth="0.025" color="#42645b"></a-box>
+    <a-text value="HOY: ESCUCHAMOS Y HACEMOS TURNOS" position="6.73 2.83 -1.85" rotation="0 -90 0" width="2.8" color="#39725e" align="center"></a-text>
 
-    <!-- Tapete Rincón de la Calma (P2) -->
-    <a-plane position="-4.2 0.02 -2.2" rotation="-90 0 0" width="2.2" height="1.8" color="#93c5fd"></a-plane>
-
-    <!-- Puntos de interés clickeables (1 al 7) -->
-    <a-sphere class="clickable" data-id="1" position="-4.5 2.4 -4.4" radius="0.32" color="#2b7a78"
-              animation="property: position; to: -4.5 2.55 -4.4; dir: alternate; dur: 1200; loop: true"></a-sphere>
-
-    <a-sphere class="clickable" data-id="2" position="-4.2 1.2 -2.2" radius="0.32" color="#3b82f6"
-              animation="property: position; to: -4.2 1.35 -2.2; dir: alternate; dur: 1200; loop: true"></a-sphere>
-
-    <a-sphere class="clickable" data-id="3" position="0 1.25 0" radius="0.32" color="#f59e0b"
-              animation="property: position; to: 0 1.4 0; dir: alternate; dur: 1200; loop: true"></a-sphere>
-
-    <a-sphere class="clickable" data-id="4" position="-3 1.25 0.5" radius="0.32" color="#10b981"
-              animation="property: position; to: -3 1.4 0.5; dir: alternate; dur: 1200; loop: true"></a-sphere>
-
-    <a-sphere class="clickable" data-id="5" position="3.5 1.35 -3" radius="0.32" color="#8b5cf6"
-              animation="property: position; to: 3.5 1.5 -3; dir: alternate; dur: 1200; loop: true"></a-sphere>
-
-    <a-sphere class="clickable" data-id="6" position="0 2.9 -4.4" radius="0.32" color="#ef4444"
-              animation="property: position; to: 0 3.05 -4.4; dir: alternate; dur: 1200; loop: true"></a-sphere>
-
-    <a-sphere class="clickable" data-id="7" position="4.2 1.3 2.5" radius="0.32" color="#ec4899"
-              animation="property: position; to: 4.2 1.45 2.5; dir: alternate; dur: 1200; loop: true"></a-sphere>
+    <!-- Siete puntos de interes: seleccionables desde la escena o el menu -->
+    <a-entity data-id="1" position="-6.35 1.85 5.15">
+      <a-sphere class="clickable" data-id="1" radius="0.27" color="#d97854" animation="property: position; to: 0 0.18 0; dir: alternate; dur: 1000; loop: true"></a-sphere>
+      <a-text value="1 · Comunidad" position="0.32 0.02 0" width="2.4" color="#193b38"></a-text>
+    </a-entity>
+    <a-entity data-id="2" position="-5.25 1.45 3.05">
+      <a-sphere class="clickable" data-id="2" radius="0.27" color="#4d9bb4" animation="property: position; to: 0 0.18 0; dir: alternate; dur: 1100; loop: true"></a-sphere>
+      <a-text value="2 · Campos" position="0.32 0.02 0" width="2.1" color="#193b38"></a-text>
+    </a-entity>
+    <a-entity data-id="3" position="-3.55 1.35 -2.8">
+      <a-sphere class="clickable" data-id="3" radius="0.27" color="#dfa83d" animation="property: position; to: 0 0.18 0; dir: alternate; dur: 1200; loop: true"></a-sphere>
+      <a-text value="3 · Ejes" position="0.32 0.02 0" width="1.5" color="#193b38"></a-text>
+    </a-entity>
+    <a-entity data-id="4" position="1.05 1.35 0.15">
+      <a-sphere class="clickable" data-id="4" radius="0.27" color="#6aab72" animation="property: position; to: 0 0.18 0; dir: alternate; dur: 1300; loop: true"></a-sphere>
+      <a-text value="4 · Perfil de egreso" position="0.32 0.02 0" width="2.6" color="#193b38"></a-text>
+    </a-entity>
+    <a-entity data-id="5" position="4.72 1.45 4.55">
+      <a-sphere class="clickable" data-id="5" radius="0.27" color="#8c75b7" animation="property: position; to: 0 0.18 0; dir: alternate; dur: 1050; loop: true"></a-sphere>
+      <a-text value="5 · Autonomia" position="0.32 0.02 0" width="2.2" color="#193b38"></a-text>
+    </a-entity>
+    <a-entity data-id="6" position="6.5 2.7 -0.45" rotation="0 -90 0">
+      <a-sphere class="clickable" data-id="6" radius="0.27" color="#d76b61" animation="property: position; to: 0 0.18 0; dir: alternate; dur: 1150; loop: true"></a-sphere>
+      <a-text value="6 · Programa analítico" position="0.32 0.02 0" width="2.8" color="#193b38"></a-text>
+    </a-entity>
+    <a-entity data-id="7" position="5.95 1.45 1.45">
+      <a-sphere class="clickable" data-id="7" radius="0.27" color="#bd7391" animation="property: position; to: 0 0.18 0; dir: alternate; dur: 1250; loop: true"></a-sphere>
+      <a-text value="7 · Familias" position="0.32 0.02 0" width="1.8" color="#193b38"></a-text>
+    </a-entity>
   </a-scene>
 
-  <script>
-    const puntos = {
-      1: {
-        titulo: "1. Comunidad como núcleo integrador (Puerta de entrada)",
-        texto: "En el Preescolar Josefina Rabling (Tlaxcoapan), la conducta refleja dinámicas de la comunidad: ritmos familiares, crianza y uso de pantallas. Atendemos la conducta en conjunto: escuela y familias."
-      },
-      2: {
-        titulo: "2. Campos formativos (Rincón de la calma / Asamblea)",
-        texto: "Articulamos De lo Humano y lo Comunitario (emociones y respiración), Lenguajes (cuentos, títeres y turnos) y Ética, Naturaleza y Sociedades (acuerdos grupales de respeto)."
-      },
-      3: {
-        titulo: "3. Ejes articuladores (Mesas de trabajo en equipo)",
-        texto: "Inclusión (respetar ritmos), Pensamiento crítico (entender consecuencias), Igualdad de género (mismas reglas y juegos) y Vida saludable (bienestar socioemocional)."
-      },
-      4: {
-        titulo: "4. Perfil de egreso (Área de juegos / Materiales)",
-        texto: "Buscamos niñas y niños que reconozcan y nombren emociones, dialoguen para resolver desacuerdos, respeten turnos y límites, y valoren la diversidad."
-      },
-      5: {
-        titulo: "5. Autonomía profesional (Escritorio docente)",
-        texto: "Decisión pedagógica de sustituir regaños o castigos por pausas activas, Rincón de la Calma accesible y refuerzo positivo adaptado a Fase 2."
-      },
-      6: {
-        titulo: "6. Programa analítico (Pizarrón / Periódico mural)",
-        texto: "Puente entre los PDA nacionales de Fase 2 (emociones y acuerdos) y los saberes y dinámicas locales de las familias de Tlaxcoapan."
-      },
-      7: {
-        titulo: "7. Participación comunitaria (Portón hacia familias)",
-        texto: "Corresponsabilidad escuela-familia: validar emociones antes de corregir, rutinas claras de sueño/pantallas y límites constantes con calma."
-      }
-    };
-
-    document.querySelectorAll('.clickable').forEach(el => {
-      el.addEventListener('click', () => {
-        const data = puntos[el.getAttribute('data-id')];
-        if (!data) return;
-        document.getElementById('panelTitle').textContent = data.titulo;
-        document.getElementById('panelText').textContent = data.texto;
-        document.getElementById('infoPanel').classList.add('show');
-      });
-    });
-  </script>
+  <script src="js/index.js"></script>
+  <script src="js/punto-ar.js"></script>
 </body>
 </html>

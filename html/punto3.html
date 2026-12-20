@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Punto 3 · Ejes articuladores | Aula NEM</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="../css/punto3.css">
+  <link rel="stylesheet" href="../css/punto-ar.css">
+</head>
+<body>
+  <header class="top"><div class="topline"><div><p class="eyebrow">Punto 3 · Ejes articuladores</p><h1>Los ejes atraviesan nuestros acuerdos</h1></div><a class="back" href="../index.html">← Volver al aula</a></div><p>Preescolar Josefina Rabling · Fase 2 · Tlaxcoapan, Hidalgo</p></header>
+  <video id="cameraFeed" autoplay playsinline muted aria-hidden="true"></video>
+  <a-scene embedded renderer="alpha: true; antialias: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-entity camera look-controls="mouseEnabled: false; touchEnabled: true; magicWindowTrackingEnabled: true" wasd-controls="acceleration: 18"></a-entity>
+      <a-entity position="0 -0.18 -3.7" scale="0.68 0.68 0.68">
+        <a-torus position="0 0.28 0" radius="0.82" radius-tubular="0.05" color="#e0ad49" animation="property: rotation; to: 0 0 360; dur: 14000; loop: true"></a-torus>
+        <a-sphere position="0 0.28 0" radius="0.3" color="#65a98b" animation="property: scale; to: 1.18 1.18 1.18; dir: alternate; dur: 1200; loop: true"></a-sphere>
+        <a-text value="CONVIVENCIA" position="0 0.2 0.32" width="1.25" align="center" color="#ffffff"></a-text>
+        <a-sphere position="0 0.99 0" radius="0.16" color="#d97854" animation="property: position; to: 0 1.12 0; dir: alternate; dur: 900; loop: true"></a-sphere>
+        <a-sphere position="0 -0.43 0" radius="0.16" color="#79a8c1" animation="property: position; to: 0 -0.3 0; dir: alternate; dur: 1100; loop: true"></a-sphere>
+        <a-sphere position="-0.72 0.28 0" radius="0.16" color="#af83b8" animation="property: position; to: -0.88 0.28 0; dir: alternate; dur: 1300; loop: true"></a-sphere>
+        <a-sphere position="0.72 0.28 0" radius="0.16" color="#e2c34e" animation="property: position; to: 0.88 0.28 0; dir: alternate; dur: 1500; loop: true"></a-sphere>
+        <a-sphere position="-0.52 0.8 0" radius="0.12" color="#d97854" animation="property: position; to: 0.52 0.8 0; dur: 2600; loop: true"></a-sphere>
+        <a-sphere position="0.52 -0.2 0" radius="0.12" color="#79a8c1" animation="property: position; to: -0.52 -0.2 0; dur: 2600; loop: true"></a-sphere>
+        <a-text value="LOS EJES SE ENTRELAZAN" position="0 -0.68 0" width="2.6" align="center" color="#20554a"></a-text>
+      </a-entity>
+      <a-plane position="0 1.15 -4.5" scale="0.55 0.55 0.55" width="2.9" height="1" color="#fff9e9" opacity="0.95">
+        <a-text value="PENSAMIENTO CRITICO · INCLUSION" position="0 0.32 0.02" width="2.7" align="center" color="#396e5b"></a-text>
+        <a-text value="VIDA SALUDABLE · IGUALDAD DE GENERO" position="0 0.08 0.02" width="2.7" align="center" color="#3a7690"></a-text>
+        <a-text value="INTERCULTURALIDAD CRITICA" position="0 -0.16 0.02" width="2.7" align="center" color="#ad682f"></a-text>
+        <a-text value="ARTES · LECTURA Y ESCRITURA" position="0 -0.38 0.02" width="2.7" align="center" color="#835c9d"></a-text>
+      </a-plane>
+    <a-light type="ambient" intensity="1"></a-light>
+  </a-scene>
+  <section class="bottom">
+    <p class="eyebrow">Los siete ejes se integran de manera pertinente</p>
+    <p><strong>Pensamiento crítico:</strong> preguntar qué necesidad comunica una conducta. <strong>Inclusión:</strong> ofrecer apoyos y distintas maneras de participar. <strong>Igualdad de género:</strong> todas y todos pueden expresar emociones y cuidar. <strong>Vida saludable:</strong> pausa, respiración y movimiento. También se escuchan saberes y lenguas familiares (interculturalidad crítica), se leen relatos del grupo y se expresan acuerdos mediante dibujo, música y juego (artes y lectura y escritura).</p>
+    <div class="buttons"><button id="activarCamara" type="button">Activar cámara</button><button id="actividad" type="button">Elegir un eje para observar</button></div><p id="reto" aria-live="polite">¿Todas las niñas y los niños tienen una forma accesible de participar?</p>
+    <p class="notice" id="cameraStatus" role="status">Computadora: no necesitas activar la cámara; mueve el cursor para mirar, usa W/A/S/D para moverte y la rueda para zoom. Teléfono: mueve o arrastra; pellizca para zoom.</p>
+  </section>
+  <script src="../js/punto3.js"></script>
+  <script src="../js/punto-ar.js"></script>
+</body>
+</html>

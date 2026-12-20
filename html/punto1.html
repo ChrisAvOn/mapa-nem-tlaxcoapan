@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Punto 1 · Comunidad | Aula NEM</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="../css/punto1.css">
+  <link rel="stylesheet" href="../css/punto-ar.css">
+</head>
+<body>
+  <header class="top">
+    <div class="topline"><div><p class="eyebrow">Punto 1 · Comunidad como núcleo integrador</p><h1>La convivencia se construye en comunidad</h1></div><a class="back" href="../index.html">← Volver al aula</a></div>
+    <p>Preescolar Josefina Rabling · Fase 2 · Tlaxcoapan, Hidalgo</p>
+  </header>
+  <video id="cameraFeed" autoplay playsinline muted aria-hidden="true"></video>
+  <a-scene embedded renderer="alpha: true; antialias: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-entity camera look-controls="mouseEnabled: false; touchEnabled: true; magicWindowTrackingEnabled: true" wasd-controls="acceleration: 18" position="0 0 0"></a-entity>
+      <a-entity position="0 -0.18 -3.7" scale="0.68 0.68 0.68">
+        <a-torus position="0 0.28 0" radius="1.05" radius-tubular="0.035" color="#e09b42" animation="property: rotation; to: 0 0 360; dur: 12000; loop: true"></a-torus>
+        <a-cylinder position="-0.85 0.18 0" radius="0.2" height="0.55" color="#65a98b"></a-cylinder>
+        <a-sphere position="-0.85 0.62 0" radius="0.2" color="#bd815f" animation="property: position; to: -0.85 0.7 0; dir: alternate; dur: 1100; loop: true"></a-sphere>
+        <a-cylinder position="0 0.18 0" radius="0.2" height="0.55" color="#d97854"></a-cylinder>
+        <a-sphere position="0 0.62 0" radius="0.2" color="#e1b58a" animation="property: position; to: 0 0.7 0; dir: alternate; dur: 1000; loop: true"></a-sphere>
+        <a-cylinder position="0.85 0.18 0" radius="0.2" height="0.55" color="#65a3bf"></a-cylinder>
+        <a-sphere position="0.85 0.62 0" radius="0.2" color="#9b6549" animation="property: position; to: 0.85 0.7 0; dir: alternate; dur: 1200; loop: true"></a-sphere>
+        <a-sphere position="0 1.15 0" radius="0.13" color="#f0c458" animation="property: scale; to: 1.35 1.35 1.35; dir: alternate; dur: 900; loop: true"></a-sphere>
+        <a-text value="ESCUELA · FAMILIAS · GRUPO" position="0 -0.5 0" width="3.1" align="center" color="#20554a"></a-text>
+        <a-text value="ESCUCHAR → COMPRENDER → ACORDAR" position="0 -0.83 0" width="3.3" align="center" color="#79552f"></a-text>
+
+    </a-entity>
+    <a-light type="ambient" intensity="1"></a-light>
+  </a-scene>
+  <section class="bottom">
+    <p class="eyebrow">Situación para observar, no para etiquetar</p>
+    <p>En algunos momentos cuesta esperar turnos, compartir o expresar el enojo sin lastimar. El grupo escucha a niñas, niños y familias, identifica qué pasa antes y después, y crea apoyos juntos. No se culpa ni se exhibe a nadie.</p>
+    <div class="buttons"><button id="activarCamara" type="button">Activar cámara</button><button id="actividad" type="button">Explorar una pregunta</button></div>
+    <p id="reto" aria-live="polite">¿Qué necesitamos para sentirnos escuchados y seguros?</p>
+    <p class="notice" id="cameraStatus" role="status">Computadora: no necesitas activar la cámara; mueve el cursor para mirar, usa W/A/S/D para moverte y la rueda para zoom. Teléfono: mueve o arrastra; pellizca para zoom.</p>
+  </section>
+  <script src="../js/punto1.js"></script>
+  <script src="../js/punto-ar.js"></script>
+</body>
+</html>

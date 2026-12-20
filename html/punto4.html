@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Punto 4 · Perfil de egreso | Aula NEM</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="../css/punto4.css">
+  <link rel="stylesheet" href="../css/punto-ar.css">
+</head>
+<body>
+  <header class="top"><div class="topline"><div><p class="eyebrow">Punto 4 · Perfil de egreso</p><h1>Aprender a convivir con autonomía</h1></div><a class="back" href="../index.html">← Volver al aula</a></div><p>Preescolar Josefina Rabling · Fase 2 · Tlaxcoapan, Hidalgo</p></header>
+  <video id="cameraFeed" autoplay playsinline muted aria-hidden="true"></video>
+  <a-scene embedded renderer="alpha: true; antialias: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-entity camera look-controls="mouseEnabled: false; touchEnabled: true; magicWindowTrackingEnabled: true" wasd-controls="acceleration: 18"></a-entity>
+      <a-entity position="0 -0.18 -3.7" scale="0.68 0.68 0.68">
+        <a-torus position="0 0.2 0" radius="0.82" radius-tubular="0.045" color="#70a97a" animation="property: rotation; to: 0 0 360; dur: 11000; loop: true"></a-torus>
+        <a-cylinder position="-0.68 0.1 0" radius="0.2" height="0.48" color="#d97854"></a-cylinder>
+        <a-sphere position="-0.68 0.5 0" radius="0.18" color="#bd815f" animation="property: rotation; to: 0 0 18; dir: alternate; dur: 800; loop: true"></a-sphere>
+        <a-cylinder position="0.68 0.1 0" radius="0.2" height="0.48" color="#6ba6c1"></a-cylinder>
+        <a-sphere position="0.68 0.5 0" radius="0.18" color="#e1b58a" animation="property: rotation; to: 0 0 -18; dir: alternate; dur: 800; loop: true"></a-sphere>
+        <a-sphere position="-0.48 0.35 0" radius="0.13" color="#f0c458" animation="property: position; to: 0.48 0.35 0; dur: 1800; loop: true"></a-sphere>
+        <a-text value="ESCUCHO" position="-0.72 -0.32 0" width="1.25" align="center" color="#20554a"></a-text>
+        <a-text value="COMPARTO" position="0.72 -0.32 0" width="1.25" align="center" color="#20554a"></a-text>
+        <a-text value="ME EXPRESO · PIDO AYUDA · COLABORO" position="0 -0.67 0" width="3.1" align="center" color="#20554a"></a-text>
+      </a-entity>
+      <a-plane position="0 1.15 -4.5" scale="0.55 0.55 0.55" width="2.8" height="0.88" color="#fff9e9" opacity="0.95">
+        <a-text value="NOMBRO LO QUE SIENTO" position="0 0.25 0.02" width="2.6" align="center" color="#396e5b"></a-text>
+        <a-text value="DIALOGO Y PIDO AYUDA" position="0 0 0.02" width="2.6" align="center" color="#3a7690"></a-text>
+        <a-text value="CUIDO Y VALORO A OTRAS PERSONAS" position="0 -0.25 0.02" width="2.6" align="center" color="#ad682f"></a-text>
+      </a-plane>
+    <a-light type="ambient" intensity="1"></a-light>
+  </a-scene>
+  <section class="bottom">
+    <p class="eyebrow">Rasgos que se construyen día a día</p>
+    <p>En situaciones cotidianas, las niñas y los niños expresan lo que sienten, escuchan a otras personas, toman acuerdos, colaboran y piden ayuda cuando la necesitan. Buscamos autonomía, respeto a la dignidad, cuidado mutuo y valoración de las diferencias; no obediencia automática ni ausencia de emociones.</p>
+    <div class="buttons"><button id="activarCamara" type="button">Activar cámara</button><button id="actividad" type="button">Practicar una frase</button></div><p id="reto" aria-live="polite">“No me gusta; ¿podemos buscar otra forma?”</p>
+    <p class="notice" id="cameraStatus" role="status">Computadora: no necesitas activar la cámara; mueve el cursor para mirar, usa W/A/S/D para moverte y la rueda para zoom. Teléfono: mueve o arrastra; pellizca para zoom.</p>
+  </section>
+  <script src="../js/punto4.js"></script>
+  <script src="../js/punto-ar.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Punto 5 · Autonomía profesional | Aula NEM</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="../css/punto5.css">
+  <link rel="stylesheet" href="../css/punto-ar.css">
+</head>
+<body>
+  <header class="top"><div class="topline"><div><p class="eyebrow">Punto 5 · Autonomía profesional</p><h1>Contextualizar para acompañar mejor</h1></div><a class="back" href="../index.html">← Volver al aula</a></div><p>Preescolar Josefina Rabling · Fase 2 · Tlaxcoapan, Hidalgo</p></header>
+  <video id="cameraFeed" autoplay playsinline muted aria-hidden="true"></video>
+  <a-scene embedded renderer="alpha: true; antialias: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-entity camera look-controls="mouseEnabled: false; touchEnabled: true; magicWindowTrackingEnabled: true" wasd-controls="acceleration: 18"></a-entity>
+      <a-entity position="0 -0.18 -3.7" scale="0.68 0.68 0.68">
+        <a-cylinder position="-0.82 0.05 0" radius="0.2" height="0.55" color="#8c75b7"></a-cylinder>
+        <a-sphere position="-0.82 0.5 0" radius="0.2" color="#bd815f" animation="property: position; to: -0.82 0.58 0; dir: alternate; dur: 1200; loop: true"></a-sphere>
+        <a-box position="0.35 0.22 0" width="1.25" height="1" depth="0.12" color="#fff4d6" animation="property: rotation; to: 0 0 4; dir: alternate; dur: 1800; loop: true"></a-box>
+        <a-text value="OBSERVAR" position="0.35 0.53 0.08" width="1.4" align="center" color="#396e5b"></a-text>
+        <a-text value="ESCUCHAR" position="0.35 0.23 0.08" width="1.4" align="center" color="#3a7690"></a-text>
+        <a-text value="AJUSTAR APOYOS" position="0.35 -0.08 0.08" width="1.4" align="center" color="#ad682f"></a-text>
+        <a-sphere position="-0.42 -0.5 0" radius="0.14" color="#79b180" animation="property: position; to: 0.88 -0.5 0; dur: 2300; loop: true"></a-sphere>
+        <a-text value="DECISIONES DOCENTES CON CONTEXTO" position="0 -0.78 0" width="3.1" align="center" color="#20554a"></a-text>
+      </a-entity>
+      <a-plane position="0 1.15 -4.5" scale="0.55 0.55 0.55" width="2.9" height="0.9" color="#fff9e9" opacity="0.95">
+        <a-text value="ANTICIPAR TRANSICIONES" position="0 0.28 0.02" width="2.7" align="center" color="#396e5b"></a-text>
+        <a-text value="OFRECER OPCIONES Y APOYOS" position="0 0.04 0.02" width="2.7" align="center" color="#3a7690"></a-text>
+        <a-text value="RECONOCER EL ESFUERZO" position="0 -0.22 0.02" width="2.7" align="center" color="#ad682f"></a-text>
+      </a-plane>
+    <a-light type="ambient" intensity="1"></a-light>
+  </a-scene>
+  <section class="bottom">
+    <p class="eyebrow">Propuesta pedagógica situada</p>
+    <p>La educadora observa las necesidades, intereses, lenguas, ritmos y recursos del grupo, y dialoga con las familias. En vez de castigos, anticipa cambios de actividad, ofrece opciones claras, pausas acompañadas, cuentos y movimiento, y reconoce con palabras concretas los avances. Revisa qué apoyos funcionan y los ajusta. El rincón de calma acompaña; nunca es aislamiento ni sanción.</p>
+    <div class="buttons"><button id="activarCamara" type="button">Activar cámara</button><button id="actividad" type="button">Elegir un apoyo</button></div><p id="reto" aria-live="polite">Anticipar con imágenes que pronto cambiaremos de actividad.</p>
+    <p class="notice" id="cameraStatus" role="status">Computadora: no necesitas activar la cámara; mueve el cursor para mirar, usa W/A/S/D para moverte y la rueda para zoom. Teléfono: mueve o arrastra; pellizca para zoom.</p>
+  </section>
+  <script src="../js/punto5.js"></script>
+  <script src="../js/punto-ar.js"></script>
+</body>
+</html>
