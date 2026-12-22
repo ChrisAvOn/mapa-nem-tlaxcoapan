@@ -50,7 +50,11 @@
       this.colliders = [];
 
       this.scene.querySelectorAll(obstacleSelector).forEach(entity => {
-        if (entity.classList.contains("clickable") || entity.classList.contains("cloud")) return;
+        if (
+          entity.classList.contains("clickable") ||
+          entity.classList.contains("cloud") ||
+          entity.closest(".display-only")
+        ) return;
         const mesh = entity.getObject3D("mesh");
         if (!mesh || !mesh.visible || !mesh.geometry) return;
 
